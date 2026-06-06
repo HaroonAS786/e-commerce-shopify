@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Northline Store",
+    "slug": "ecommerce-shopify-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "northlinestore",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2563EB"
+      }
+    }
+  }
+}

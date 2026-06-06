@@ -1,0 +1,122 @@
+@baseUrl = http://127.0.0.1:5020
+@customerEmail = customer@shop.test
+@adminEmail = admin@shop.test
+@password = password123
+
+### Health
+GET {{baseUrl}}/health
+
+### Register customer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Customer",
+  "email": "demo-customer@example.com",
+  "password": "password123",
+  "role": "customer"
+}
+
+### Login customer
+# Copy token from the response into @customerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{password}}"
+}
+
+@customerToken = paste-customer-token-here
+
+### Login admin
+# Copy token from the response into @adminToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+@adminToken = paste-admin-token-here
+
+### Current user
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{customerToken}}
+
+### Categories
+GET {{baseUrl}}/categories
+
+### Products
+GET {{baseUrl}}/products
+
+### Featured products
+GET {{baseUrl}}/products?featured=true
+
+### Search and filter products
+GET {{baseUrl}}/products?q=serum&categoryId=beauty&inStock=true
+
+### Product details
+GET {{baseUrl}}/products/product-id-here
+
+### Add to cart
+POST {{baseUrl}}/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-id-here",
+  "quantity": 1
+}
+
+### Get cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{customerToken}}
+
+### Remove cart item
+DELETE {{baseUrl}}/cart/items/cart-item-id-here
+Authorization: Bearer {{customerToken}}
+
+### Add wishlist item
+POST {{baseUrl}}/wishlist
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-id-here"
+}
+
+### Get wishlist
+GET {{baseUrl}}/wishlist
+Authorization: Bearer {{customerToken}}
+
+### Create order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{}
+
+### My orders
+GET {{baseUrl}}/orders/my
+Authorization: Bearer {{customerToken}}
+
+### Order details
+GET {{baseUrl}}/orders/order-id-here
+Authorization: Bearer {{customerToken}}
+
+### Create Stripe-style payment intent
+POST {{baseUrl}}/payments/create-intent
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "orderId": "order-id-here",
+  "amount": 160.21,
+  "currency": "USD"
+}
+
+### Admin summary
+GET {{baseUrl}}/admin/summary
+Authorization: Bearer {{adminToken}}
